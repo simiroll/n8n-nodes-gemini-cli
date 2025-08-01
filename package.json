@@ -1,0 +1,62 @@
+{
+  "name": "n8n-nodes-gemini-cli",
+  "version": "0.1.0",
+  "description": "n8n nodes for Google Gemini CLI integration",
+  "keywords": [
+    "n8n-nodes-gemini-cli",
+    "n8n-community-node-package",
+    "n8n",
+    "gemini",
+    "gemini-cli",
+    "ai"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "author": {
+    "name": "Simi Roll",
+    "email": "yoda.is.goblin@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "main": "index.js",
+  "scripts": {
+    "prebuild": "rm -rf dist && echo 'Cleaned dist directory'",
+    "build": "tsc --project tsconfig.json && gulp build",
+    "dev": "tsc --watch",
+    "format": "prettier nodes-langchain --write",
+    "lint": "eslint ./nodes-langchain package.json",
+    "lintfix": "eslint ./nodes-langchain package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes-langchain/nodes/llms/LmChatGoogleGeminiCli/LmChatGoogleGeminiCli.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@langchain/community": "0.3.47",
+    "@langchain/core": "0.3.61",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/lodash": "^4.17.20",
+    "@types/request-promise-native": "~1.0.15",
+    "@typescript-eslint/parser": "~5.45",
+    "eslint": "^8.0.1",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^4.0.2",
+    "gulp-rename": "^2.0.0",
+    "gulp-replace": "^1.1.0",
+    "jest-mock-extended": "^4.0.0",
+    "n8n-core": "1.104.0",
+    "n8n-workflow": "1.102.0",
+    "prettier": "^2.8.8",
+    "typescript": "5.8.3",
+    "zod": "3.25.67"
+  }
+}
